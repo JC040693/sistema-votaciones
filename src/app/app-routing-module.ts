@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { Inicio } from './pages/inicio/inicio';
 import { Votaciones } from './pages/votaciones/votaciones';
+import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   {
@@ -17,7 +18,8 @@ const routes: Routes = [
   },
   {
     path: 'votaciones',
-    component: Votaciones
+    component: Votaciones,
+    canActivate: [AuthGuard]
   },
   {
     path: '**',

@@ -8,9 +8,19 @@
       <p>Registra propuestas y participa con tu voto.</p>
     </div>
 
-    <a routerLink="/inicio" class="btn btn-outline-dark">
-      ← Inicio
-    </a>
+    <div class="d-flex gap-2 flex-wrap">
+      <button
+        class="btn btn-primary"
+        (click)="entrarVotaciones()">
+        Entrar a votaciones
+      </button>
+
+      <button
+        class="btn btn-outline-dark"
+        (click)="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </div>
   </header>
 
   <div class="row g-4">

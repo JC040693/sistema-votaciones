@@ -1,8 +1,8 @@
-
 import { createReducer, on } from '@ngrx/store';
 
 import {
   agregarVoto,
+  cargarVotos,
   eliminarVoto,
   votarPositivo,
   votarNegativo
@@ -12,6 +12,11 @@ import { initialState } from './voto.model';
 
 export const votoReducer = createReducer(
   initialState,
+
+  on(cargarVotos, (state, { votos }) => ({
+    ...state,
+    votos: [...votos]
+  })),
 
   on(agregarVoto, (state, { voto }) => ({
     ...state,

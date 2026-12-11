@@ -1,10 +1,14 @@
-
 import { createAction, props } from '@ngrx/store';
 import { Voto } from './voto.model';
 
 export const agregarVoto = createAction(
   '[Votaciones] Agregar propuesta',
   props<{ voto: Voto }>()
+);
+
+export const cargarVotos = createAction(
+  '[Votaciones] Cargar propuestas',
+  props<{ votos: Voto[] }>()
 );
 
 export const eliminarVoto = createAction(

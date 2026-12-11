@@ -1,4 +1,3 @@
-
 <div class="container py-4">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
@@ -12,9 +11,30 @@
   <div class="row">
 
     <div class="col-md-6 mx-auto">
+
+      <div *ngIf="mensajeExito"
+           class="alert alert-success"
+           role="alert">
+        {{ mensajeExito }}
+      </div>
+
+      <div *ngIf="mensajeError"
+           class="alert alert-danger"
+           role="alert">
+        {{ mensajeError }}
+      </div>
+
       <app-registro
-        (propuestaCreada)="agregarPropuesta($event)">
-      </app-registro>
+  [guardando]="guardando"
+  (propuestaCreada)="agregarPropuesta($event)">
+</app-registro> 
+
+      <div *ngIf="guardando" class="text-center mt-3">
+        <span class="spinner-border spinner-border-sm"
+              role="status"></span>
+        Registrando propuesta...
+      </div>
+
     </div>
 
     <div class="col-12 mt-4">

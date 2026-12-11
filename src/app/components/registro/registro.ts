@@ -1,5 +1,4 @@
-
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { longitudMinimaPersonalizada } from '../../validators/texto.validator';
@@ -17,22 +16,21 @@ export class Registro {
     descripcion: string;
   }>();
 
+  @Input() guardando = false;
+
   formulario: FormGroup;
 
   constructor(private fb: FormBuilder) {
-
     this.formulario = this.fb.group({
       titulo: ['', [
         Validators.required,
         Validators.minLength(5)
       ]],
-
       descripcion: ['', [
         Validators.required,
         longitudMinimaPersonalizada(20)
       ]]
     });
-
   }
 
   hasError(campo: string, error: string): boolean {
@@ -46,8 +44,7 @@ export class Registro {
   }
 
   registrarPropuesta(): void {
-
-    if (this.formulario.invalid) {
+    if (this.formulario.invalid || this.guardando) {
       this.formulario.markAllAsTouched();
       return;
     }
@@ -59,5 +56,4 @@ export class Registro {
 
     this.formulario.reset();
   }
-
 }

@@ -52,11 +52,14 @@
         </div>
 
       </div>
+<button
+  type="submit"
+  class="btn btn-primary w-100"
+  [disabled]="formulario.invalid || guardando">
 
-      <button type="submit" class="btn btn-primary w-100">
-        Registrar propuesta
-      </button>
+  {{ guardando ? 'Registrando...' : 'Registrar propuesta' }}
 
+</button>
     </form>
 
   </div>
