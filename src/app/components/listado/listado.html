@@ -1,0 +1,73 @@
+
+<div class="mt-5">
+
+  <h3 class="mb-4">Propuestas registradas</h3>
+
+  <ng-container *ngIf="votos$ | async as votos">
+
+    <div *ngIf="votos.length === 0"
+         class="alert alert-secondary text-center">
+      Todavía no hay propuestas registradas.
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-md-6"
+           *ngFor="let voto of votos">
+
+<div class="card proposal-card shadow-sm h-100">
+          <div class="card-body">
+
+            <h5 class="card-title">
+              {{ voto.titulo }}
+            </h5>
+
+            <p class="card-text text-secondary">
+              {{ voto.descripcion }}
+            </p>
+
+            <div class="d-flex justify-content-between mb-3">
+
+              <span class="badge bg-success">
+                A favor: {{ voto.votosPositivos }}
+              </span>
+
+              <span class="badge bg-danger">
+                En contra: {{ voto.votosNegativos }}
+              </span>
+
+            </div>
+
+            <div class="d-flex gap-2">
+
+              <button
+                class="btn btn-success btn-sm flex-fill"
+                (click)="votarAFavor(voto.id)">
+                👍 A favor
+              </button>
+
+              <button
+                class="btn btn-danger btn-sm flex-fill"
+                (click)="votarEnContra(voto.id)">
+                👎 En contra
+              </button>
+
+              <button
+                class="btn btn-outline-secondary btn-sm"
+                (click)="eliminar(voto.id)">
+                Eliminar
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>

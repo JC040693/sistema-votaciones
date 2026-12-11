@@ -1,0 +1,41 @@
+
+:host {
+  display: block;
+}
+
+.card {
+  border-radius: 16px;
+  border: 1px solid #ededed !important;
+}
+
+.card-body {
+  padding: 28px !important;
+}
+
+h4 {
+  font-weight: 750;
+  margin-bottom: 22px !important;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.form-control {
+  min-height: 45px;
+  border-color: #dedfe3;
+  border-radius: 9px;
+}
+
+.form-control:focus {
+  border-color: #d71920;
+  box-shadow: 0 0 0 3px rgba(215, 25, 32, 0.1);
+}
+
+button[type="submit"] {
+  min-height: 46px;
+  margin-top: 8px;
+  border-radius: 9px;
+  font-weight: 650;
+}

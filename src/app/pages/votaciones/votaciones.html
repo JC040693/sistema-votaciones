@@ -1,0 +1,26 @@
+
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Sistema de votaciones</h1>
+
+    <a routerLink="/inicio" class="btn btn-outline-secondary">
+      Volver al inicio
+    </a>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-6 mx-auto">
+      <app-registro
+        (propuestaCreada)="agregarPropuesta($event)">
+      </app-registro>
+    </div>
+
+    <div class="col-12 mt-4">
+      <app-listado></app-listado>
+    </div>
+
+  </div>
+
+</div>

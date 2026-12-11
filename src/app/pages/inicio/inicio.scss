@@ -1,0 +1,82 @@
+
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.hero-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 65px 35px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 24px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+}
+
+.eyebrow {
+  color: #d71920;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-icon {
+  margin: 25px 0 15px;
+  font-size: 60px;
+}
+
+.hero-card h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.hero-description {
+  max-width: 570px;
+  margin: 20px auto 30px;
+  color: #707782;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  margin-top: 55px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+.features div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.features strong {
+  color: #d71920;
+  font-size: 20px;
+}
+
+.features span {
+  color: #68707b;
+  font-size: 13px;
+}
+
+@media (max-width: 576px) {
+  .hero-card {
+    padding: 40px 20px;
+  }
+
+  .features {
+    gap: 20px;
+  }
+}
