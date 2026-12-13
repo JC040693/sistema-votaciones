@@ -50,16 +50,26 @@ jobs:
       - run:
           name: Esperar a que Angular esté disponible
           command: |
-            for i in $(seq 1 60); do
-              if curl -fsS http://localhost:4200 > /dev/null; then
-                echo "Angular está disponible"
-                exit 0
-              fi
-              sleep 2
-            done
-            echo "Angular no inició correctamente"
-            exit 1
+            node -e "
+            const http = require('http');
+            let intentos = 0;
 
+            const verificar = () => {
+              http.get('http://localhost:4200', (res) => {
+                console.log('Angular está disponible. Código:', res.statusCode);
+                process.exit(0);
+              }).on('error', () => {
+                intentos++;
+                if (intentos >= 60) {
+                  console.error('Angular no inició correctamente');
+                  process.exit(1);
+                }
+                setTimeout(verificar, 2000);
+              });
+            };
+
+            verificar();
+            "
       - run:
           name: Ejecutar pruebas E2E con Cypress
           command: npm run cy:run
