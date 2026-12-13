@@ -18,6 +18,12 @@ jobs:
       - run:
           name: Instalar dependencias
           command: npm ci
+          
+      - run:
+          name: Configurar Mapbox
+          command: |
+            cp src/app/config/mapbox.config.example.ts src/app/config/mapbox.config.ts
+
 
       - save_cache:
           key: dependencias-v1-{{ checksum "package-lock.json" }}
