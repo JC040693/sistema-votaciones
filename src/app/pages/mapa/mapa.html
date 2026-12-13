@@ -1,0 +1,35 @@
+
+<div class="mapa-container">
+  <header class="mapa-header">
+    <h1>Mapa de ubicaciones</h1>
+    <p>Explorá las ubicaciones del sistema de votaciones.</p>
+  </header>
+
+  <section class="mapa-card">
+    <mgl-map
+      [style]="'mapbox://styles/mapbox/streets-v12'"
+      [center]="center"
+      [zoom]="zoom">
+
+      <mgl-marker
+        #marcador
+        [lngLat]="marker">
+        <button
+          type="button"
+          class="marker-button"
+          (click)="mostrarPopup = !mostrarPopup">
+          Ver ubicación
+        </button>
+      </mgl-marker>
+
+@if (mostrarPopup) {
+  <mgl-popup
+    [lngLat]="marker"
+    [closeOnClick]="false">
+    <strong>Sistema de Votaciones</strong>
+    <p>Ubicación de referencia en Honduras.</p>
+  </mgl-popup>
+}
+    </mgl-map>
+  </section>
+</div>

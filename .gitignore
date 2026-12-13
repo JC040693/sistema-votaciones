@@ -42,3 +42,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+# Dependencias de Node en cualquier carpeta
+**/node_modules/
+# Configuración local de Mapbox
+src/app/config/mapbox.config.ts

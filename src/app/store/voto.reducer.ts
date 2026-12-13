@@ -1,3 +1,4 @@
+
 import { createReducer, on } from '@ngrx/store';
 
 import {
@@ -5,7 +6,8 @@ import {
   cargarVotos,
   eliminarVoto,
   votarPositivo,
-  votarNegativo
+  votarNegativo,
+  registrarClick
 } from './voto.actions';
 
 import { initialState } from './voto.model';
@@ -44,5 +46,29 @@ export const votoReducer = createReducer(
         ? { ...voto, votosNegativos: voto.votosNegativos + 1 }
         : voto
     )
-  }))
+  })),
+
+  // Registrar y acumular clics por etiqueta
+  on(registrarClick, (state, { etiqueta }) => {
+    const existe = state.seguimientos.some(
+      seguimiento => seguimiento.etiqueta === etiqueta
+    );
+
+    return {
+      ...state,
+      seguimientos: existe
+        ? state.seguimientos.map(seguimiento =>
+            seguimiento.etiqueta === etiqueta
+              ? {
+                  ...seguimiento,
+                  cantidad: seguimiento.cantidad + 1
+                }
+              : seguimiento
+          )
+        : [
+            ...state.seguimientos,
+            { etiqueta, cantidad: 1 }
+          ]
+    };
+  })
 );

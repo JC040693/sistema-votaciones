@@ -10,20 +10,59 @@
 
     <div class="d-flex gap-2 flex-wrap">
       <button
+        type="button"
         class="btn btn-primary"
+        [appSeguimiento]="'entrar_votaciones'"
         (click)="entrarVotaciones()">
         Entrar a votaciones
       </button>
 
       <button
+        type="button"
         class="btn btn-outline-dark"
+        [appSeguimiento]="'cerrar_sesion'"
         (click)="cerrarSesion()">
         Cerrar sesión
       </button>
     </div>
   </header>
 
-  <div class="row g-4">
+<!-- Componente de animación -->
+<app-animacion></app-animacion>
+
+<!-- Estadísticas de seguimiento -->
+<section class="card shadow-sm p-4 mt-4">
+  <h2 class="h4 mb-3">Seguimiento de interacciones</h2>
+  <p class="text-secondary">
+    Cantidad de clics registrados por acción.
+  </p>
+
+  @if (seguimientos$ | async; as seguimientos) {
+    @if (seguimientos.length > 0) {
+      <div class="row g-3">
+        @for (item of seguimientos; track item.etiqueta) {
+          <div class="col-md-6">
+            <div class="border rounded p-3">
+              <h3 class="h6 text-capitalize">
+                {{ item.etiqueta.replace('_', ' ') }}
+              </h3>
+              <p class="mb-0">
+                Clics registrados:
+                <strong>{{ item.cantidad }}</strong>
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="mb-0">Todavía no hay interacciones registradas.</p>
+    }
+  }
+</section>
+
+  <!-- Registro y listado de propuestas -->
+  <div class="row g-4 mt-2">
+
     <div class="col-lg-5">
       <app-registro></app-registro>
     </div>
@@ -31,6 +70,7 @@
     <div class="col-lg-7">
       <app-listado></app-listado>
     </div>
+
   </div>
 
   <footer class="text-center mt-5 text-secondary small">

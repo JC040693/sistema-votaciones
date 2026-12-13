@@ -1,0 +1,20 @@
+
+<div class="animacion-container">
+  <h2>¡Tu participación cuenta!</h2>
+
+  <p>En nuestro sistema, cada voto hace la diferencia.</p>
+
+  <button type="button" (click)="cambiarMensaje()">
+    {{ mostrarMensaje ? 'Ocultar mensaje' : 'Mostrar mensaje' }}
+  </button>
+
+  @if (mostrarMensaje) {
+    <div
+      class="mensaje-animado"
+      animate.enter="entrada"
+      animate.leave="salida">
+      <strong>¡Gracias por participar!</strong>
+      <p>Tu opinión contribuye a construir mejores decisiones.</p>
+    </div>
+  }
+</div>

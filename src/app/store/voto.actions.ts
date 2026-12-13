@@ -1,3 +1,4 @@
+
 import { createAction, props } from '@ngrx/store';
 import { Voto } from './voto.model';
 
@@ -24,4 +25,10 @@ export const votarPositivo = createAction(
 export const votarNegativo = createAction(
   '[Votaciones] Voto negativo',
   props<{ id: number }>()
+);
+
+// Registrar interacciones de los usuarios
+export const registrarClick = createAction(
+  '[Seguimiento] Registrar clic',
+  props<{ etiqueta: string }>()
 );

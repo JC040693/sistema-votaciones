@@ -7,10 +7,17 @@ export interface Voto {
   votosNegativos: number;
 }
 
+export interface SeguimientoClick {
+  etiqueta: string;
+  cantidad: number;
+}
+
 export interface VotoState {
   votos: Voto[];
+  seguimientos: SeguimientoClick[];
 }
 
 export const initialState: VotoState = {
-  votos: []
+  votos: [],
+  seguimientos: []
 };

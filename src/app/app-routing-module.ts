@@ -22,6 +22,11 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
+    path: 'mapa',
+    loadComponent: () =>
+      import('./pages/mapa/mapa').then(m => m.Mapa)
+  },
+  {
     path: '**',
     redirectTo: 'inicio'
   }
