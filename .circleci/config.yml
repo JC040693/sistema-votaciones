@@ -4,7 +4,7 @@ version: 2.1
 jobs:
   pruebas:
     docker:
-      - image: cypress/base:22.15.0
+      - image: cypress/base:24.15.0
 
     working_directory: ~/sistema-votaciones
 
